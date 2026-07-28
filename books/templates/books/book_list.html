@@ -1,0 +1,32 @@
+{# 3-kun:kitoblar ro'yxati #}
+{# 4-kun:base.html'dan meros olindi #}
+{% extends 'books/base.html' %}
+
+{% block title %}Kitoblar ro'yxati{% endblock %}
+
+{% block content %}
+    <h1>Kitoblar</h1>
+
+    {# 9-kun:qidiruv formasi #}
+    <form method="get" action="{% url 'book_list' %}">
+        <input type="text" name="q" value="{{ query }}" placeholder="Kitob nomi bo'yicha qidirish">
+        <button type="submit">Qidirish</button>
+    </form>
+
+    {# 12-kun:faqat login qilgan foydalanuvchi kitob qo'sha oladi #}
+    {% if user.is_authenticated %}
+        <p><a href="{% url 'book_create' %}">+ Yangi kitob qo'shish</a></p>
+    {% endif %}
+
+    <ul>
+        {% for book in books %}
+            <li>
+                {# 5-kun:ro'yxatdan detail#}
+                <a href="{% url 'book_detail' book.pk %}">{{ book.title }}</a>
+                — {{ book.author }} ({{ book.year }})
+            </li>
+        {% empty %}
+            <li>Hozircha kitoblar yo'q.</li>
+        {% endfor %}
+    </ul>
+{% endblock %}

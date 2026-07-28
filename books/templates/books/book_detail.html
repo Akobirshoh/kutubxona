@@ -1,0 +1,20 @@
+{# 5-kun:bitta kitobning detail sahifasi #}
+{% extends 'books/base.html' %}
+
+{% block title %}{{ book.title }}{% endblock %}
+
+{% block content %}
+    <h1>{{ book.title }}</h1>
+    <p>Muallif: {{ book.author }}</p>
+    <p>Yil: {{ book.year }}</p>
+    <p>Qo'shilgan sana: {{ book.created_at }}</p>
+
+    {# 12-kun:#}
+    {% if user.is_authenticated and user == book.owner %}
+        <a href="{% url 'book_update' book.pk %}">Tahrirlash</a>
+        |
+        <a href="{% url 'book_delete' book.pk %}">O'chirish</a>
+    {% endif %}
+
+    <p><a href="{% url 'book_list' %}">← Ro'yxatga qaytish</a></p>
+{% endblock %}

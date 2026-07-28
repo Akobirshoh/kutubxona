@@ -1,0 +1,16 @@
+{# 8-kun:o'chirishni tasdiqlash sahifasi#}
+{% extends 'books/base.html' %}
+
+{% block title %}Kitobni o'chirish{% endblock %}
+
+{% block content %}
+    <h1>Rostdan ham o'chirmoqchimisiz?</h1>
+    <p>"{{ book.title }}" — {{ book.author }} ({{ book.year }})</p>
+
+    {# 8-kun:tasdiqlansa POST orqali#}
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit">Ha, o'chirish</button>
+        <a href="{% url 'book_detail' book.pk %}">Bekor qilish</a>
+    </form>
+{% endblock %}

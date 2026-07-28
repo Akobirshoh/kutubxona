@@ -1,0 +1,32 @@
+{# 4-kun:base template-barcha sahifalar shundan meros oladi #}
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Kutubxona{% endblock %}</title>
+</head>
+<body>
+
+    {# 4-kun: navbar #}
+    <nav style="padding: 10px; border-bottom: 1px solid #ccc; margin-bottom: 20px;">
+        <a href="{% url 'book_list' %}">Kitoblar ro'yxati</a>
+
+        {# 11-kun: login holatiga qarab navbar o'zgaradi #}
+        {% if user.is_authenticated %}
+            | Salom, {{ user.username }}
+            <form action="{% url 'logout' %}" method="post" style="display:inline;">
+                {% csrf_token %}
+                <button type="submit">Logout</button>
+            </form>
+        {% else %}
+            | <a href="{% url 'login' %}">Login</a>
+            | <a href="{% url 'register' %}">Register</a>
+        {% endif %}
+    </nav>
+
+    <div>
+        {% block content %}{% endblock %}
+    </div>
+
+</body>
+</html>

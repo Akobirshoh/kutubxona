@@ -1,0 +1,16 @@
+{# 10-kun:UserCreationForm bilan register sahifasi #}
+{% extends 'books/base.html' %}
+
+{% block title %}Ro'yxatdan o'tish{% endblock %}
+
+{% block content %}
+    <h1>Ro'yxatdan o'tish</h1>
+
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Ro'yxatdan o'tish</button>
+    </form>
+
+    <p>Akkountingiz bormi? <a href="{% url 'login' %}">Login</a></p>
+{% endblock %}
